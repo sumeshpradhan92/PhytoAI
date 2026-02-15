@@ -128,7 +128,6 @@ export default function ResultCard({ data, mode }) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {Object.entries(data).map(([key, value]) => {
-                // Skip already displayed fields
                 if (
                   key === "plantName" ||
                   key === "commonName" ||
@@ -139,6 +138,20 @@ export default function ResultCard({ data, mode }) {
                 )
                   return null;
 
+                // 🛑 Prevent object rendering crash
+                if (typeof value === "object") {
+                  return (
+                    <div key={key} className="col-span-2">
+                      <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+                        {formatKeyName(key)}
+                      </h5>
+                      <pre className="text-sm text-slate-800 bg-slate-100 p-3 rounded-lg overflow-x-auto">
+                        {JSON.stringify(value, null, 2)}
+                      </pre>
+                    </div>
+                  );
+                }
+
                 return (
                   <div
                     key={key}
@@ -146,7 +159,7 @@ export default function ResultCard({ data, mode }) {
                   >
                     <div className="flex items-start gap-3">
                       <div
-                        className={`p-2 bg-${colorScheme.primary}-100 text-${colorScheme.primary}-600 rounded-lg group-hover:scale-110 transition-transform`}
+                        className="p-2 rounded-lg"
                         style={{
                           backgroundColor:
                             mode === "findName" ? "#d1fae5" : "#dbeafe",
