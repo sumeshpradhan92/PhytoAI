@@ -145,9 +145,9 @@ export default function ResultCard({ data, mode }) {
                       <h5 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
                         {formatKeyName(key)}
                       </h5>
-                      <pre className="text-sm text-slate-800 bg-slate-100 p-3 rounded-lg overflow-x-auto">
+                      <p className="text-sm text-slate-800 bg-slate-100 p-3 rounded-lg overflow-x-auto">
                         {JSON.stringify(value, null, 2)}
-                      </pre>
+                      </p>
                     </div>
                   );
                 }
