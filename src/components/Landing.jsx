@@ -62,10 +62,10 @@ export default function Landing({ setView }) {
         </div>
 
         <h1 className="text-6xl md:text-7xl font-extrabold text-slate-900 mb-6 leading-tight">
-          Master Plant Identification
+          PhytoAI - Plant Finder
           <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-600">
-            Learn While You Identify
+            for Botany Students
           </span>
         </h1>
 
