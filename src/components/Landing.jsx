@@ -10,7 +10,11 @@ import {
   Users,
   Globe,
   Sparkles,
+  GraduationCap,
+  FlaskConical,
+  Brain,
 } from "lucide-react";
+import Contact from "@/components/Contact";
 
 export default function Landing({ setView }) {
   return (
@@ -31,15 +35,21 @@ export default function Landing({ setView }) {
             <a href="#how-it-works" className="hover:text-green-600 transition">
               How It Works
             </a>
-            <a href="#research" className="hover:text-green-600 transition">
-              Research
+            <a href="#for-students" className="hover:text-green-600 transition">
+              For Students
             </a>
-            <a href="#about" className="hover:text-green-600 transition">
-              About
+            <a
+              href="#for-researchers"
+              className="hover:text-green-600 transition"
+            >
+              For Researchers
             </a>
           </div>
-          <button className="hidden md:block bg-green-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-700 transition">
-            Get Started
+          <button
+            onClick={() => setView("findName")}
+            className="hidden md:block bg-green-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-700 transition"
+          >
+            Try PhytoAI Free
           </button>
         </div>
       </nav>
@@ -48,22 +58,22 @@ export default function Landing({ setView }) {
       <section className="max-w-7xl mx-auto text-center pt-32 pb-20 px-6">
         <div className="inline-flex items-center gap-2 bg-green-50 text-green-700 px-4 py-2 rounded-full text-sm font-semibold mb-8 border border-green-200">
           <Sparkles className="w-4 h-4" />
-          <span>Powered by Advanced AI Technology</span>
+          <span>90%+ Accuracy in Plant Identification • AI-Powered</span>
         </div>
 
         <h1 className="text-6xl md:text-7xl font-extrabold text-slate-900 mb-6 leading-tight">
-          The Intelligent Repository
+          Master Plant Identification
           <br />
-          for{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-600">
-            Modern Botany
+            Learn While You Identify
           </span>
         </h1>
 
         <p className="text-xl text-slate-600 mb-12 max-w-3xl mx-auto leading-relaxed">
-          Bridging the gap between field observations and taxonomic accuracy
-          using Generative AI. Identify plants instantly, access comprehensive
-          botanical data, and accelerate your research with precision.
+          The ultimate AI tool for botany students, professors, and researchers.
+          Get accurate plant characters for field studies and herbarium work.
+          Enter morphological details, discover scientific names, and remember
+          plant characteristics forever.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
@@ -72,7 +82,7 @@ export default function Landing({ setView }) {
             className="group flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-4 rounded-xl font-semibold hover:bg-green-700 transition shadow-lg shadow-green-600/30 hover:shadow-xl hover:shadow-green-600/40"
           >
             <Search size={20} />
-            Find Plant Name
+            Identify Plant by Features
             <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition" />
           </button>
           <button
@@ -80,7 +90,7 @@ export default function Landing({ setView }) {
             className="group flex items-center justify-center gap-2 bg-white border-2 border-slate-200 text-slate-700 px-8 py-4 rounded-xl font-semibold hover:bg-slate-50 transition hover:border-green-300"
           >
             <Database size={20} />
-            Find Plant Data
+            Get Plant Characters
             <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition" />
           </button>
         </div>
@@ -88,20 +98,71 @@ export default function Landing({ setView }) {
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
           <div className="text-center">
+            <div className="text-4xl font-bold text-green-600 mb-2">90%+</div>
+            <div className="text-slate-600 text-sm">
+              Identification Accuracy
+            </div>
+          </div>
+          <div className="text-center">
             <div className="text-4xl font-bold text-green-600 mb-2">50K+</div>
-            <div className="text-slate-600 text-sm">Plant Species</div>
+            <div className="text-slate-600 text-sm">Plant Species Data</div>
           </div>
           <div className="text-center">
-            <div className="text-4xl font-bold text-green-600 mb-2">98%</div>
-            <div className="text-slate-600 text-sm">Accuracy Rate</div>
-          </div>
-          <div className="text-center">
-            <div className="text-4xl font-bold text-green-600 mb-2">10K+</div>
-            <div className="text-slate-600 text-sm">Researchers</div>
+            <div className="text-4xl font-bold text-green-600 mb-2">Field</div>
+            <div className="text-slate-600 text-sm">& Herbarium Ready</div>
           </div>
           <div className="text-center">
             <div className="text-4xl font-bold text-green-600 mb-2">24/7</div>
-            <div className="text-slate-600 text-sm">AI Support</div>
+            <div className="text-slate-600 text-sm">AI Assistant</div>
+          </div>
+        </div>
+      </section>
+
+      {/* Target Audience Highlight */}
+      <section className="py-16 bg-gradient-to-r from-green-50 to-emerald-50 border-y border-green-100">
+        <div className="max-w-7xl mx-auto px-6">
+          <h3 className="text-center text-3xl font-bold text-slate-900 mb-12">
+            Designed for the Botanical Community
+          </h3>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="text-center p-6 bg-white rounded-xl shadow-sm">
+              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <GraduationCap className="w-8 h-8 text-blue-600" />
+              </div>
+              <h4 className="text-xl font-bold text-slate-900 mb-2">
+                BSc Botany Students
+              </h4>
+              <p className="text-slate-600">
+                Learn plant identification through characteristics. Remember
+                names AND features for exams and field work.
+              </p>
+            </div>
+
+            <div className="text-center p-6 bg-white rounded-xl shadow-sm">
+              <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Users className="w-8 h-8 text-purple-600" />
+              </div>
+              <h4 className="text-xl font-bold text-slate-900 mb-2">
+                Botany Professors
+              </h4>
+              <p className="text-slate-600">
+                Accurate teaching tool for practical sessions, herbarium
+                demonstrations, and student assessments.
+              </p>
+            </div>
+
+            <div className="text-center p-6 bg-white rounded-xl shadow-sm">
+              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <FlaskConical className="w-8 h-8 text-green-600" />
+              </div>
+              <h4 className="text-xl font-bold text-slate-900 mb-2">
+                Field Researchers
+              </h4>
+              <p className="text-slate-600">
+                Rapid identification in remote locations. Comprehensive
+                morphological data for research documentation.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -111,26 +172,26 @@ export default function Landing({ setView }) {
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
-              Powerful Features for Botanists
+              Why Botany Students Choose PhytoAI
             </h2>
             <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-              Everything you need to identify, catalog, and research plant
-              species with unprecedented accuracy
+              More than just plant names – learn the morphological characters
+              that define each species
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             <div className="group p-8 rounded-2xl border-2 border-slate-100 hover:border-green-200 hover:shadow-xl transition bg-gradient-to-br from-white to-slate-50">
               <div className="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
-                <Search className="w-7 h-7 text-green-600" />
+                <Brain className="w-7 h-7 text-green-600" />
               </div>
               <h3 className="text-xl font-bold text-slate-900 mb-3">
-                AI-Powered Identification
+                Learn by Identifying
               </h3>
               <p className="text-slate-600 leading-relaxed">
-                Upload images or describe characteristics to instantly identify
-                plant species using advanced computer vision and natural
-                language processing.
+                Enter leaf shape, flower type, stem characteristics – discover
+                the scientific name while learning key diagnostic features.
+                Perfect for botany practicals and field trips.
               </p>
             </div>
 
@@ -139,53 +200,54 @@ export default function Landing({ setView }) {
                 <Database className="w-7 h-7 text-blue-600" />
               </div>
               <h3 className="text-xl font-bold text-slate-900 mb-3">
-                Comprehensive Database
+                Complete Morphological Data
               </h3>
               <p className="text-slate-600 leading-relaxed">
-                Access detailed taxonomic information, morphological data,
-                distribution maps, and ecological insights for over 50,000 plant
-                species.
+                Get detailed plant characters: root system, leaf venation,
+                inflorescence type, fruit morphology, and more. Essential for
+                herbarium specimens and taxonomic studies.
               </p>
             </div>
 
             <div className="group p-8 rounded-2xl border-2 border-slate-100 hover:border-green-200 hover:shadow-xl transition bg-gradient-to-br from-white to-slate-50">
               <div className="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
-                <Microscope className="w-7 h-7 text-purple-600" />
+                <Search className="w-7 h-7 text-purple-600" />
               </div>
               <h3 className="text-xl font-bold text-slate-900 mb-3">
-                Research Tools
+                Field & Herbarium Compatible
               </h3>
               <p className="text-slate-600 leading-relaxed">
-                Generate comparative analyses, phylogenetic insights, and
-                detailed reports to accelerate your botanical research and
-                publications.
+                Works perfectly for field surveys and herbarium documentation.
+                Identify fresh specimens in nature or dried samples in
+                collections with consistent accuracy.
               </p>
             </div>
 
             <div className="group p-8 rounded-2xl border-2 border-slate-100 hover:border-green-200 hover:shadow-xl transition bg-gradient-to-br from-white to-slate-50">
               <div className="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
-                <BookOpen className="w-7 h-7 text-amber-600" />
+                <Microscope className="w-7 h-7 text-amber-600" />
               </div>
               <h3 className="text-xl font-bold text-slate-900 mb-3">
-                Digital Herbarium
+                Research-Grade Accuracy
               </h3>
               <p className="text-slate-600 leading-relaxed">
-                Create and manage your personal digital collection with
-                automated organization, annotation tools, and easy sharing with
-                collaborators.
+                90%+ accuracy powered by advanced AI trained on authentic
+                herbarium specimens and botanical literature. Trusted by
+                researchers for critical taxonomy work.
               </p>
             </div>
 
             <div className="group p-8 rounded-2xl border-2 border-slate-100 hover:border-green-200 hover:shadow-xl transition bg-gradient-to-br from-white to-slate-50">
               <div className="w-14 h-14 bg-rose-100 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition">
-                <Globe className="w-7 h-7 text-rose-600" />
+                <BookOpen className="w-7 h-7 text-rose-600" />
               </div>
               <h3 className="text-xl font-bold text-slate-900 mb-3">
-                Global Collaboration
+                Educational Focus
               </h3>
               <p className="text-slate-600 leading-relaxed">
-                Connect with botanists worldwide, share findings, and contribute
-                to a growing knowledge base that advances botanical science.
+                Designed for learning. Each identification includes diagnostic
+                characters, helping students understand WHY a plant belongs to a
+                particular family or genus.
               </p>
             </div>
 
@@ -194,12 +256,12 @@ export default function Landing({ setView }) {
                 <Zap className="w-7 h-7 text-cyan-600" />
               </div>
               <h3 className="text-xl font-bold text-slate-900 mb-3">
-                Instant Insights
+                Instant Character Retrieval
               </h3>
               <p className="text-slate-600 leading-relaxed">
-                Get real-time analysis of plant characteristics, conservation
-                status, medicinal properties, and ecological relationships
-                powered by AI.
+                Know the plant name? Get comprehensive morphological details
+                instantly. Perfect for exam preparation, research papers, and
+                documentation work.
               </p>
             </div>
           </div>
@@ -214,74 +276,119 @@ export default function Landing({ setView }) {
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
-              How PhytoAI Works
+              How PhytoAI Helps You Learn
             </h2>
             <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-              Three simple steps to unlock comprehensive botanical intelligence
+              Two powerful modes designed for botanical education and research
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 relative">
-            {/* Connecting Line */}
-            <div
-              className="hidden md:block absolute top-24 left-0 right-0 h-0.5 bg-gradient-to-r from-green-200 via-green-400 to-green-200"
-              style={{ top: "6rem" }}
-            ></div>
-
-            <div className="relative text-center">
-              <div className="w-24 h-24 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-green-600/30 relative z-10">
-                <span className="text-3xl font-bold text-white">1</span>
+          <div className="grid md:grid-cols-2 gap-12 mb-16">
+            {/* Mode 1 */}
+            <div className="bg-gradient-to-br from-green-50 to-white p-8 rounded-2xl border-2 border-green-100 shadow-lg">
+              <div className="w-16 h-16 bg-green-600 rounded-xl flex items-center justify-center mb-6 shadow-lg">
+                <Search className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 mb-3">
-                Input Data
+              <h3 className="text-2xl font-bold text-slate-900 mb-4">
+                Mode 1: Find Plant Name
               </h3>
-              <p className="text-slate-600 leading-relaxed">
-                Upload plant images, describe characteristics, or enter
-                scientific names to begin your search.
+              <p className="text-slate-600 mb-6">
+                Perfect for field work and learning. Describe what you see, get
+                the scientific name.
               </p>
+              <div className="space-y-3">
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <span className="text-sm font-bold text-green-600">1</span>
+                  </div>
+                  <p className="text-slate-700">
+                    <strong>Enter morphological details:</strong> leaf type
+                    (simple/compound), flower color, petal count, stem texture,
+                    etc.
+                  </p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <span className="text-sm font-bold text-green-600">2</span>
+                  </div>
+                  <p className="text-slate-700">
+                    <strong>AI analyzes characters:</strong> matches your
+                    description against 50,000+ species database
+                  </p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <span className="text-sm font-bold text-green-600">3</span>
+                  </div>
+                  <p className="text-slate-700">
+                    <strong>Learn while identifying:</strong> get scientific
+                    name WITH key diagnostic features highlighted
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div className="relative text-center">
-              <div className="w-24 h-24 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-blue-600/30 relative z-10">
-                <span className="text-3xl font-bold text-white">2</span>
+            {/* Mode 2 */}
+            <div className="bg-gradient-to-br from-blue-50 to-white p-8 rounded-2xl border-2 border-blue-100 shadow-lg">
+              <div className="w-16 h-16 bg-blue-600 rounded-xl flex items-center justify-center mb-6 shadow-lg">
+                <Database className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 mb-3">
-                AI Analysis
+              <h3 className="text-2xl font-bold text-slate-900 mb-4">
+                Mode 2: Get Plant Characters
               </h3>
-              <p className="text-slate-600 leading-relaxed">
-                Our advanced AI processes your input, comparing against millions
-                of data points for accurate identification.
+              <p className="text-slate-600 mb-6">
+                Already know the name? Get complete morphological data for your
+                studies.
               </p>
-            </div>
-
-            <div className="relative text-center">
-              <div className="w-24 h-24 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-purple-600/30 relative z-10">
-                <span className="text-3xl font-bold text-white">3</span>
+              <div className="space-y-3">
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <span className="text-sm font-bold text-blue-600">1</span>
+                  </div>
+                  <p className="text-slate-700">
+                    <strong>Enter scientific name:</strong> genus, species, or
+                    common name
+                  </p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <span className="text-sm font-bold text-blue-600">2</span>
+                  </div>
+                  <p className="text-slate-700">
+                    <strong>Comprehensive data retrieval:</strong> complete
+                    morphological profile from verified sources
+                  </p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <span className="text-sm font-bold text-blue-600">3</span>
+                  </div>
+                  <p className="text-slate-700">
+                    <strong>Research-ready output:</strong> detailed characters
+                    for herbarium labels, research papers, and documentation
+                  </p>
+                </div>
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 mb-3">
-                Get Results
-              </h3>
-              <p className="text-slate-600 leading-relaxed">
-                Receive comprehensive botanical data, research insights, and
-                actionable information instantly.
-              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Benefits Section */}
-      <section className="py-20 bg-white">
+      {/* For Students Section */}
+      <section id="for-students" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
+              <div className="inline-block bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                For BSc Botany Students
+              </div>
               <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
-                Why Choose PhytoAI?
+                Learn Taxonomy the Smart Way
               </h2>
               <p className="text-lg text-slate-600 mb-8">
-                Built by botanists, for botanists. PhytoAI combines cutting-edge
-                AI technology with deep botanical expertise to deliver unmatched
-                accuracy and insights.
+                PhytoAI helps you understand plants deeply, not just memorize
+                names. Connect morphological characters with taxonomy for
+                lasting knowledge.
               </p>
 
               <div className="space-y-4">
@@ -289,11 +396,11 @@ export default function Landing({ setView }) {
                   <CheckCircle2 className="w-6 h-6 text-green-600 flex-shrink-0 mt-1" />
                   <div>
                     <h4 className="font-semibold text-slate-900 mb-1">
-                      Scientific Accuracy
+                      Master Plant Identification
                     </h4>
                     <p className="text-slate-600">
-                      Peer-reviewed database with continuous updates from global
-                      research
+                      Practice with unlimited specimens. Build confidence for
+                      practical exams and field studies.
                     </p>
                   </div>
                 </div>
@@ -302,11 +409,11 @@ export default function Landing({ setView }) {
                   <CheckCircle2 className="w-6 h-6 text-green-600 flex-shrink-0 mt-1" />
                   <div>
                     <h4 className="font-semibold text-slate-900 mb-1">
-                      Time-Saving Automation
+                      Understand Diagnostic Characters
                     </h4>
                     <p className="text-slate-600">
-                      Reduce identification time from hours to seconds with AI
-                      assistance
+                      Learn which features matter most for each family. Know the
+                      'why' behind identification.
                     </p>
                   </div>
                 </div>
@@ -315,11 +422,11 @@ export default function Landing({ setView }) {
                   <CheckCircle2 className="w-6 h-6 text-green-600 flex-shrink-0 mt-1" />
                   <div>
                     <h4 className="font-semibold text-slate-900 mb-1">
-                      Comprehensive Coverage
+                      Perfect for Herbarium Work
                     </h4>
                     <p className="text-slate-600">
-                      From common species to rare endemics across all major
-                      plant families
+                      Generate accurate specimen labels with complete
+                      morphological descriptions.
                     </p>
                   </div>
                 </div>
@@ -328,11 +435,11 @@ export default function Landing({ setView }) {
                   <CheckCircle2 className="w-6 h-6 text-green-600 flex-shrink-0 mt-1" />
                   <div>
                     <h4 className="font-semibold text-slate-900 mb-1">
-                      Research-Grade Tools
+                      Build Your Plant Knowledge
                     </h4>
                     <p className="text-slate-600">
-                      Export data, generate citations, and integrate with your
-                      workflow
+                      Every identification is a learning moment. Remember
+                      characters, not just names.
                     </p>
                   </div>
                 </div>
@@ -340,36 +447,53 @@ export default function Landing({ setView }) {
             </div>
 
             <div className="relative">
-              <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 border-2 border-green-100">
+              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-8 border-2 border-blue-100">
                 <div className="space-y-6">
-                  <div className="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm">
-                    <Users className="w-10 h-10 text-green-600" />
-                    <div>
-                      <div className="font-bold text-slate-900">10,000+</div>
-                      <div className="text-sm text-slate-600">
-                        Active Researchers
-                      </div>
+                  <div className="bg-white p-6 rounded-xl shadow-sm">
+                    <div className="flex items-center gap-3 mb-3">
+                      <GraduationCap className="w-6 h-6 text-blue-600" />
+                      <h4 className="font-bold text-slate-900">
+                        Field Study Example
+                      </h4>
                     </div>
+                    <p className="text-slate-600 text-sm mb-2">
+                      <strong>Student observes:</strong> "Opposite leaves, 4
+                      petals, inferior ovary"
+                    </p>
+                    <p className="text-green-600 text-sm font-semibold">
+                      ✓ PhytoAI identifies family Rubiaceae and explains key
+                      characters
+                    </p>
                   </div>
 
-                  <div className="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm">
-                    <Database className="w-10 h-10 text-blue-600" />
-                    <div>
-                      <div className="font-bold text-slate-900">50,000+</div>
-                      <div className="text-sm text-slate-600">
-                        Plant Species Catalogued
-                      </div>
+                  <div className="bg-white p-6 rounded-xl shadow-sm">
+                    <div className="flex items-center gap-3 mb-3">
+                      <BookOpen className="w-6 h-6 text-purple-600" />
+                      <h4 className="font-bold text-slate-900">
+                        Exam Preparation
+                      </h4>
                     </div>
+                    <p className="text-slate-600 text-sm mb-2">
+                      <strong>Student enters:</strong> "Hibiscus rosa-sinensis"
+                    </p>
+                    <p className="text-green-600 text-sm font-semibold">
+                      ✓ Gets complete morphological data for revision
+                    </p>
                   </div>
 
-                  <div className="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm">
-                    <Globe className="w-10 h-10 text-purple-600" />
-                    <div>
-                      <div className="font-bold text-slate-900">150+</div>
-                      <div className="text-sm text-slate-600">
-                        Countries Represented
-                      </div>
+                  <div className="bg-white p-6 rounded-xl shadow-sm">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Microscope className="w-6 h-6 text-green-600" />
+                      <h4 className="font-bold text-slate-900">
+                        Practical Sessions
+                      </h4>
                     </div>
+                    <p className="text-slate-600 text-sm mb-2">
+                      <strong>Quick verification</strong> during dissection work
+                    </p>
+                    <p className="text-green-600 text-sm font-semibold">
+                      ✓ Instant feedback on your observations
+                    </p>
                   </div>
                 </div>
               </div>
@@ -378,24 +502,180 @@ export default function Landing({ setView }) {
         </div>
       </section>
 
+      {/* For Researchers Section */}
+      <section id="for-researchers" className="py-20 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="order-2 md:order-1">
+              <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 border-2 border-green-100">
+                <h4 className="text-xl font-bold text-slate-900 mb-6">
+                  Perfect for Research Scenarios:
+                </h4>
+                <div className="space-y-4">
+                  <div className="bg-white p-4 rounded-lg shadow-sm">
+                    <h5 className="font-semibold text-slate-900 mb-2">
+                      🌿 Field Expeditions
+                    </h5>
+                    <p className="text-sm text-slate-600">
+                      Rapid identification in remote locations without internet.
+                      Verify specimens on-site with 90%+ confidence.
+                    </p>
+                  </div>
+
+                  <div className="bg-white p-4 rounded-lg shadow-sm">
+                    <h5 className="font-semibold text-slate-900 mb-2">
+                      📚 Herbarium Documentation
+                    </h5>
+                    <p className="text-sm text-slate-600">
+                      Generate complete morphological descriptions for specimen
+                      labels and database entries.
+                    </p>
+                  </div>
+
+                  <div className="bg-white p-4 rounded-lg shadow-sm">
+                    <h5 className="font-semibold text-slate-900 mb-2">
+                      🔬 Taxonomic Research
+                    </h5>
+                    <p className="text-sm text-slate-600">
+                      Access detailed character matrices for phylogenetic
+                      studies and comparative morphology.
+                    </p>
+                  </div>
+
+                  <div className="bg-white p-4 rounded-lg shadow-sm">
+                    <h5 className="font-semibold text-slate-900 mb-2">
+                      📝 Publication Support
+                    </h5>
+                    <p className="text-sm text-slate-600">
+                      Research-grade data for species descriptions, floral
+                      inventories, and botanical papers.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="order-1 md:order-2">
+              <div className="inline-block bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                For Researchers & Professors
+              </div>
+              <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+                Accelerate Your Botanical Research
+              </h2>
+              <p className="text-lg text-slate-600 mb-8">
+                From field surveys to research publications, PhytoAI provides
+                the accurate, detailed morphological data you need for
+                professional botanical work.
+              </p>
+
+              <div className="space-y-4">
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-6 h-6 text-green-600 flex-shrink-0 mt-1" />
+                  <div>
+                    <h4 className="font-semibold text-slate-900 mb-1">
+                      90%+ Identification Accuracy
+                    </h4>
+                    <p className="text-slate-600">
+                      AI trained on verified herbarium specimens and
+                      authoritative botanical literature.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-6 h-6 text-green-600 flex-shrink-0 mt-1" />
+                  <div>
+                    <h4 className="font-semibold text-slate-900 mb-1">
+                      Comprehensive Morphological Database
+                    </h4>
+                    <p className="text-slate-600">
+                      50,000+ species with detailed vegetative, floral, and
+                      reproductive characters.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-6 h-6 text-green-600 flex-shrink-0 mt-1" />
+                  <div>
+                    <h4 className="font-semibold text-slate-900 mb-1">
+                      Time-Saving Workflow
+                    </h4>
+                    <p className="text-slate-600">
+                      Reduce identification time from hours to minutes. Focus on
+                      analysis, not searching through keys.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-6 h-6 text-green-600 flex-shrink-0 mt-1" />
+                  <div>
+                    <h4 className="font-semibold text-slate-900 mb-1">
+                      Teaching & Supervision Tool
+                    </h4>
+                    <p className="text-slate-600">
+                      Help students learn effectively. Verify their
+                      identifications and guide their botanical training.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Future Features Teaser */}
+      <section className="py-20 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600">
+        <div className="max-w-4xl mx-auto text-center px-6">
+          <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-semibold mb-6 border border-white/30">
+            <Sparkles className="w-4 h-4" />
+            <span>Coming Soon</span>
+          </div>
+
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+            The Future of PhytoAI is Revolutionary
+          </h2>
+          <p className="text-xl text-white/90 mb-8 leading-relaxed">
+            We're developing groundbreaking features that will transform how you
+            study, teach, and research plants. From advanced AI capabilities to
+            innovative learning tools – the next generation of PhytoAI will
+            redefine botanical education and research.
+          </p>
+
+          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20">
+            <p className="text-white font-semibold text-lg mb-4">
+              🚀 Revolutionary features in development
+            </p>
+            <p className="text-white/80 text-sm">
+              Stay tuned for announcements. What's coming will blow your mind.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <Contact />
+
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-br from-green-600 to-emerald-600">
         <div className="max-w-4xl mx-auto text-center px-6">
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            Ready to Transform Your Botanical Research?
+            Start Identifying Plants with AI Today
           </h2>
           <p className="text-xl text-green-50 mb-10">
-            Join thousands of researchers advancing plant science with
-            AI-powered precision
+            Join thousands of botany students, professors, and researchers using
+            PhytoAI for accurate plant identification and comprehensive
+            morphological data
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             <button
               onClick={() => setView("findName")}
               className="group flex items-center justify-center gap-2 bg-white text-green-600 px-8 py-4 rounded-xl font-semibold hover:bg-green-50 transition shadow-xl"
             >
               <Search size={20} />
-              Start Identifying Plants
+              Identify Unknown Plant
               <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition" />
             </button>
             <button
@@ -403,10 +683,14 @@ export default function Landing({ setView }) {
               className="group flex items-center justify-center gap-2 bg-green-700 text-white px-8 py-4 rounded-xl font-semibold hover:bg-green-800 transition border-2 border-green-500"
             >
               <Database size={20} />
-              Explore Database
+              Get Plant Characters
               <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition" />
             </button>
           </div>
+
+          <p className="text-green-100 text-sm">
+            ✓ No credit card required ✓ 90%+ accuracy ✓ Field & herbarium ready
+          </p>
         </div>
       </section>
 
@@ -422,47 +706,48 @@ export default function Landing({ setView }) {
                 <span>PhytoAI</span>
               </div>
               <p className="text-sm text-slate-400">
-                Advancing botanical science through artificial intelligence
+                AI-powered plant identification for botany education and
+                research. Learn while you identify.
               </p>
             </div>
 
             <div>
-              <h4 className="font-semibold text-white mb-4">Product</h4>
+              <h4 className="font-semibold text-white mb-4">For Students</h4>
               <ul className="space-y-2 text-sm">
                 <li>
                   <a href="#" className="hover:text-green-400 transition">
-                    Features
+                    Learning Resources
                   </a>
                 </li>
                 <li>
                   <a href="#" className="hover:text-green-400 transition">
-                    Pricing
+                    Field Guide
                   </a>
                 </li>
                 <li>
                   <a href="#" className="hover:text-green-400 transition">
-                    API
+                    Study Tips
                   </a>
                 </li>
               </ul>
             </div>
 
             <div>
-              <h4 className="font-semibold text-white mb-4">Resources</h4>
+              <h4 className="font-semibold text-white mb-4">For Researchers</h4>
               <ul className="space-y-2 text-sm">
                 <li>
                   <a href="#" className="hover:text-green-400 transition">
-                    Documentation
+                    Research Tools
                   </a>
                 </li>
                 <li>
                   <a href="#" className="hover:text-green-400 transition">
-                    Research Papers
+                    Database Access
                   </a>
                 </li>
                 <li>
                   <a href="#" className="hover:text-green-400 transition">
-                    Blog
+                    API Documentation
                   </a>
                 </li>
               </ul>
@@ -473,17 +758,17 @@ export default function Landing({ setView }) {
               <ul className="space-y-2 text-sm">
                 <li>
                   <a href="#" className="hover:text-green-400 transition">
-                    About
+                    About PhytoAI
                   </a>
                 </li>
                 <li>
                   <a href="#" className="hover:text-green-400 transition">
-                    Contact
+                    Contact Us
                   </a>
                 </li>
                 <li>
                   <a href="#" className="hover:text-green-400 transition">
-                    Privacy
+                    Privacy Policy
                   </a>
                 </li>
               </ul>
@@ -492,8 +777,12 @@ export default function Landing({ setView }) {
 
           <div className="border-t border-slate-800 pt-8 text-center text-sm text-slate-400">
             <p>
-              © 2026 PhytoAI. All rights reserved. Empowering botanical research
-              worldwide.
+              © 2026 PhytoAI. All rights reserved. Empowering botanical
+              education and research worldwide.
+            </p>
+            <p className="mt-2 text-xs">
+              AI-powered plant identification • 90%+ accuracy • Field &
+              herbarium compatible
             </p>
           </div>
         </div>
